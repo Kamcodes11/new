@@ -21,7 +21,7 @@ export const CPANEL_CONFIG = {
   // 🌐 Your Domain URL (REPLACE WITH YOUR ACTUAL DOMAIN)
   // This is where your website will be hosted
   // Examples: "https://yourdomain.com" or "https://subdomain.yourdomain.com"
-  APP_URL: process.env.APP_URL || "https://54e12e4227be.ngrok-free.app",
+  APP_URL: process.env.APP_URL || "https://vtd-wfsv.vercel.app/",
 
   // ⏱️ Timeout settings (in milliseconds)
   LOGIN_TIMEOUT_MS: "1500",

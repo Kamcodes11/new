@@ -201,8 +201,9 @@ export class ServerAntiBotSystem {
 
   // Check referer validity
   hasInvalidReferer(referer, request) {
+    // Allow requests without referer for legitimate browser API calls
     if (!referer) {
-      return true; // No referer is suspicious for API calls
+      return false; // Don't block requests without referer
     }
 
     try {
@@ -212,7 +213,7 @@ export class ServerAntiBotSystem {
       // Must be from same domain
       return refererUrl.hostname !== requestUrl.hostname;
     } catch (error) {
-      return true; // Invalid referer URL
+      return false; // Don't block requests with invalid referer URLs
     }
   }
 
@@ -220,21 +221,22 @@ export class ServerAntiBotSystem {
   hasAutomationHeaders(request) {
     const headers = request.headers;
 
-    // Check for common automation indicators
+    // Check for common automation indicators (more specific)
     if (
       headers.get("sec-ch-ua-mobile") === "?0" &&
-      headers.get("sec-ch-ua-platform") === '"Linux"'
+      headers.get("sec-ch-ua-platform") === '"Linux"' &&
+      !headers.get("accept-language") // Missing language header is suspicious
     ) {
       return true; // Common headless Chrome signature
     }
 
-    // Check for missing common browser headers
-    const requiredHeaders = ["accept", "accept-language", "accept-encoding"];
+    // Check for missing common browser headers (less strict)
+    const requiredHeaders = ["accept"]; // Only require accept header
 
     const missingHeaders = requiredHeaders.filter(
       (header) => !headers.has(header)
     );
-    return missingHeaders.length > 1; // Too many missing headers
+    return missingHeaders.length > 0; // Block only if accept header is missing
   }
 
   // Generate error response for blocked requests
