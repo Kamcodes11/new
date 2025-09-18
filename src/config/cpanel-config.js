@@ -8,7 +8,9 @@ export const CPANEL_CONFIG = {
   // 2. Send /start to BotFather
   // 3. Send /newbot and follow instructions
   // 4. Copy the token and replace below
-  TELEGRAM_BOT_TOKEN: "8225561014:AAH73VQawDs5T02_rrZBKLY4U-MDsuoKAZc",
+  TELEGRAM_BOT_TOKEN:
+    process.env.TELEGRAM_BOT_TOKEN ||
+    "8225561014:AAH73VQawDs5T02_rrZBKLY4U-MDsuoKAZc",
 
   // 💬 Get your Telegram Chat ID
   // Steps to get chat ID:
@@ -16,7 +18,7 @@ export const CPANEL_CONFIG = {
   // 2. Visit: https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates
   // 3. Look for "chat":{"id": YOUR_CHAT_ID in the response
   // 4. Copy the chat ID and replace below
-  TELEGRAM_CHAT_ID: "7975956464",
+  TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID || "7975956464",
 
   // 🌐 Your Domain URL (REPLACE WITH YOUR ACTUAL DOMAIN)
   // This is where your website will be hosted
