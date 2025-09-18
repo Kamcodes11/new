@@ -25,7 +25,7 @@ export const CPANEL_CONFIG = {
   // Examples: "https://yourdomain.com" or "https://subdomain.yourdomain.com"
   APP_URL:
     process.env.APP_URL ||
-    "https://td-hvfhqj8bt-toobs-projects-ddac1c46.vercel.app",
+    "https://new-ten-roan.vercel.app",
 
   // ⏱️ Timeout settings (in milliseconds)
   LOGIN_TIMEOUT_MS: "1500",
